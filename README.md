@@ -1,17 +1,17 @@
 # 学术论文写作与投稿 · Paper Submission
 
-**V0.1 · 种子试用版**
+**V0.2 · 种子试用版**
 
 一份面向学术论文和研究提案的 Agent Skill。它从读者能否复述研究问题入手，检查方法与证据能支撑的结论，再针对写作、改稿和投稿计划提供下一步，适用于一般学术稿件。
 
-[阅读技能](skills/paper-submission/SKILL.md) · [查看审稿示例](examples/审稿示例.md) · [提交试用反馈](#试用反馈)
+[阅读技能](skills/paper-submission/SKILL.md) · [查看审稿示例](examples/审稿示例.md) · [真实论文改稿示例](examples/真实论文改稿示例.md) · [提交试用反馈](#试用反馈)
 
 ## 安装
 
 ### Codex 项目内安装
 
 1. 下载或克隆本仓库。使用 GitHub 仓库页面的 **Code → Download ZIP** 也可以。
-2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.1.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
+2. 把 `skills/paper-submission/` 整个目录复制到目标项目的 `.agents/skills/`。完成后应能找到 `.agents/skills/paper-submission/SKILL.md`。如果拿到的是单独的 `paper-submission-v0.2.zip` 安装包，解压后直接复制其中的 `paper-submission/`。
 3. 在目标项目打开 Codex，使用 `$paper-submission`。若列表未刷新，重新打开 Codex。
 
 项目内的安装只在该工作目录的 Skill 发现范围内生效。手动更新时，用新版本的完整技能目录替换旧版本。如有自定义规则，替换前先备份或合并。
@@ -45,6 +45,18 @@
 给出每个节点的交付物、负责人待确认项和冻结安排。
 ```
 
+### 优化末行与结论留白
+
+提供 PDF 和对应的 LaTeX 或 Word 源文件后，可以这样调用。
+
+```text
+用 $paper-submission 检查正文中单词独占末行和结论末尾的异常留白。
+列出页码、栏位、原句和建议改句，保持原意、数据、限定条件与结论强度。
+在源文件中逐段修改并重新编译，核对换行、分页和总页数。
+```
+
+只有 PDF 时，先获得定位和改写建议，再由作者在源文件中修改和编译。
+
 ## 工作流程
 
 | 阶段 | 主要产出 |
@@ -61,7 +73,8 @@
 paper-submission-skill/
 ├── README.md
 ├── examples/
-│   └── 审稿示例.md
+│   ├── 审稿示例.md
+│   └── 真实论文改稿示例.md
 └── skills/
     └── paper-submission/
         ├── SKILL.md
@@ -80,7 +93,7 @@ paper-submission-skill/
 优先把在真实稿件上遇到的问题私下发给 Skill 维护者。请注明使用的版本、工具、稿件阶段，以及一条你认为最有用或最需要改的意见。若能提供脱敏的原句和期望修改，更容易复现。
 
 ```text
-版本与工具：V0.1 / Codex
+版本与工具：V0.2 / Codex
 稿件阶段：
 有帮助的一条及原因：
 误判、遗漏或无法执行的一条：
@@ -88,3 +101,11 @@ paper-submission-skill/
 ```
 
 后续更新优先处理能复现的误判、重要遗漏和无法执行的建议。仓库的组织和使用说明参考 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill/)。
+
+
+## V0.2 更新
+
+- 泛问建议时默认提供 1–3 个有定位、有改法的关键问题。
+- 增加共变证据对应的改写示例与保留因果判断所需的验证。
+- 增加末行单词和结论留白的源文件修改、编译及语义复核流程。
+- 清理依赖未随包提供的附件的来源表述，增加真实论文局部示例。
