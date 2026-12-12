@@ -103,7 +103,7 @@ paper-submission-skill/
 后续更新优先处理能复现的误判、重要遗漏和无法执行的建议。仓库的组织和使用说明参考 [expression_skill](https://github.com/IAIE-PhysicalAI/expression_skill/)。
 
 
-## V0.2 更新
+## V0.2 更新:
 
 - 泛问建议时默认提供 1–3 个有定位、有改法的关键问题。
 - 增加共变证据对应的改写示例与保留因果判断所需的验证。
